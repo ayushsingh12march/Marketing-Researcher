@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "marketing-researcher"
+version = "0.1.0"
+description = "Track A marketing ad-copy optimizer with Agentic RAG"
+authors = ["Ayush Singh <ayush@example.com>"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+fastapi = "^0.116.0"
+uvicorn = { version = "^0.35.0", extras = ["standard"] }
+pydantic = "^2.11.0"
+python-dotenv = "^1.1.0"
+langchain = "^0.3.27"
+langgraph = "^0.6.7"
+langchain-openai = "^0.3.30"
+langchain-chroma = "^0.2.5"
+chromadb = "^1.0.20"
+langfuse = "^2.60.8"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.0"
+httpx = "^0.28.1"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
